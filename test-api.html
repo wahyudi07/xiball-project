@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Football API</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+        }
+        button {
+            background: #0f2027;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background: #2c5364;
+        }
+        #results {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            font-family: monospace;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        .match-card {
+            background: white;
+            padding: 20px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #d4af37;
+        }
+        .match-card h3 {
+            margin: 0 0 10px 0;
+            color: #0f2027;
+        }
+        .score {
+            font-size: 24px;
+            font-weight: bold;
+            color: #d4af37;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚽ XI Ball - Football API Test</h1>
+        <p>Test API connection dan lihat data sepak bola real!</p>
+        
+        <button onclick="testAPI()">🔍 Test API Connection</button>
+        <button onclick="getLiveMatches()">⚡ Get Live Matches</button>
+        <button onclick="getPremierLeague()">🏴󐁧󐁢󐁥󐁮󐁧󐁿 Premier League Standings</button>
+        <button onclick="getLaLiga()">🇪🇸 La Liga Standings</button>
+        
+        <div id="results">
+            <p>👆 Klik button di atas untuk test API!</p>
+        </div>
+    </div>
+
+    <script>
+        // GANTI INI DENGAN API KEY KAMU!
+        const API_KEY = 'f78372fa5d5b6e0c976947fc11b58df1';
+        const API_URL = 'https://v3.football.api-sports.io';
+        
+        // Function: Test API Connection
+        async function testAPI() {
+            showLoading();
+            
+            try {
+                const response = await fetch(`${API_URL}/status`, {
+                    method: 'GET',
+                    headers: {
+                        'x-rapidapi-key': API_KEY,
+                        'x-rapidapi-host': 'v3.football.api-sports.io'
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (data.response) {
+                    showResult(`✅ API CONNECTED!\n\n` + 
+                              `Account: ${data.response.account.firstname} ${data.response.account.lastname}\n` +
+                              `Requests Today: ${data.response.requests.current}/${data.response.requests.limit_day}\n` +
+                              `\n🎉 XI Ball ready to fetch football data!`);
+                } else {
+                    showResult('❌ API Connection Failed!\n\nCheck your API key!');
+                }
+            } catch (error) {
+                showResult('❌ Error: ' + error.message);
+            }
+        }
+        
+        // Function: Get Live Matches
+        async function getLiveMatches() {
+            showLoading();
+            
+            try {
+                const response = await fetch(`${API_URL}/fixtures?live=all`, {
+                    method: 'GET',
+                    headers: {
+                        'x-rapidapi-key': API_KEY,
+                        'x-rapidapi-host': 'v3.football.api-sports.io'
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (data.results === 0) {
+                    showResult('ℹ️ No live matches right now.\n\nTry again during match hours!');
+                    return;
+                }
+                
+                let html = '<h2>⚡ LIVE MATCHES</h2>';
+                
+                data.response.slice(0, 10).forEach(match => {
+                    html += `
+                        <div class="match-card">
+                            <h3>${match.league.name} - ${match.league.country}</h3>
+                            <p><strong>${match.teams.home.name}</strong> vs <strong>${match.teams.away.name}</strong></p>
+                            <p class="score">${match.goals.home} - ${match.goals.away}</p>
+                            <p>⏱️ ${match.fixture.status.elapsed}'</p>
+                        </div>
+                    `;
+                });
+                
+                document.getElementById('results').innerHTML = html;
+                
+            } catch (error) {
+                showResult('❌ Error: ' + error.message);
+            }
+        }
+        
+        // Function: Get Premier League Standings
+        async function getPremierLeague() {
+            showLoading();
+            
+            try {
+                // Premier League ID: 39, Season: 2024
+                const response = await fetch(`${API_URL}/standings?league=39&season=2024`, {
+                    method: 'GET',
+                    headers: {
+                        'x-rapidapi-key': API_KEY,
+                        'x-rapidapi-host': 'v3.football.api-sports.io'
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (data.results === 0) {
+                    showResult('❌ No data available');
+                    return;
+                }
+                
+                const standings = data.response[0].league.standings[0];
+                
+                let html = '<h2>🏴󐁧󐁢󐁥󐁮󐁧󐁿 PREMIER LEAGUE STANDINGS 2024/25</h2>';
+                
+                standings.slice(0, 10).forEach((team, index) => {
+                    html += `
+                        <div class="match-card">
+                            <h3>#${team.rank} ${team.team.name}</h3>
+                            <p>Points: ${team.points} | Played: ${team.all.played} | W: ${team.all.win} D: ${team.all.draw} L: ${team.all.lose}</p>
+                            <p>Goals: ${team.all.goals.for} - ${team.all.goals.against}</p>
+                        </div>
+                    `;
+                });
+                
+                document.getElementById('results').innerHTML = html;
+                
+            } catch (error) {
+                showResult('❌ Error: ' + error.message);
+            }
+        }
+        
+        // Function: Get La Liga Standings
+        async function getLaLiga() {
+            showLoading();
+            
+            try {
+                // La Liga ID: 140, Season: 2024
+                const response = await fetch(`${API_URL}/standings?league=140&season=2024`, {
+                    method: 'GET',
+                    headers: {
+                        'x-rapidapi-key': API_KEY,
+                        'x-rapidapi-host': 'v3.football.api-sports.io'
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (data.results === 0) {
+                    showResult('❌ No data available');
+                    return;
+                }
+                
+                const standings = data.response[0].league.standings[0];
+                
+                let html = '<h2>🇪🇸 LA LIGA STANDINGS 2024/25</h2>';
+                
+                standings.slice(0, 10).forEach((team, index) => {
+                    html += `
+                        <div class="match-card">
+                            <h3>#${team.rank} ${team.team.name}</h3>
+                            <p>Points: ${team.points} | Played: ${team.all.played} | W: ${team.all.win} D: ${team.all.draw} L: ${team.all.lose}</p>
+                            <p>Goals: ${team.all.goals.for} - ${team.all.goals.against}</p>
+                        </div>
+                    `;
+                });
+                
+                document.getElementById('results').innerHTML = html;
+                
+            } catch (error) {
+                showResult('❌ Error: ' + error.message);
+            }
+        }
+        
+        // Helper Functions
+        function showLoading() {
+            document.getElementById('results').innerHTML = '<p>⏳ Loading data...</p>';
+        }
+        
+        function showResult(text) {
+            document.getElementById('results').innerText = text;
+        }
+    </script>
+</body>
+</html>

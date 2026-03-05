@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XI Ball - Football Meets Blockchain</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        /* HEADER */
+        .header {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 12px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-img {
+            height: 55px;
+            width: auto;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .logo-img:hover {
+            transform: scale(1.05);
+        }
+        .logo-text {
+    display: flex;
+    flex-direction: column;
+        }
+
+        .logo-title {
+        font-size: 24px;
+        font-weight: 800;
+        background: linear-gradient(135deg, #0f2027 0%, #d4af37 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        line-height: 1;
+        }
+
+.logo-subtitle {
+    font-size: 10px;
+    color: #a8a141;
+    font-weight: 600;
+    margin-top: 2px;
+}
+        
+        .nav-menu {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+        
+        .nav-link {
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: #d4af37;
+        }
+        
+        .connect-btn {
+            background: linear-gradient(135deg, #0f2027 0%, #2c5364 100%);
+            color: white;
+            padding: 10px 24px;
+            border: none;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3);
+        }
+        
+        .connect-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+        }
+        
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        
+        /* HERO SECTION */
+        .hero {
+            background: white;
+            border-radius: 16px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            margin-bottom: 30px;
+            border-top: 4px solid #d4af37;
+        }
+        
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0f2027 0%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #0f2027 0%, #2c5364 100%);
+            color: white;
+            padding: 14px 32px;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #0f2027;
+            padding: 14px 32px;
+            border: 2px solid #d4af37;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-secondary:hover {
+            background: #d4af37;
+            color: white;
+            border-color: #d4af37;
+        }
+        
+        /* STATS SECTION */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-top: 3px solid #d4af37;
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0f2027 0%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 13px;
+            color: #666;
+            font-weight: 600;
+        }
+        
+        /* FEATURES SECTION */
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            border-top: 3px solid #d4af37;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(212, 175, 55, 0.3);
+        }
+        
+        .feature-icon {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+        
+        .feature-card h3 {
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        
+        .feature-card p {
+            color: #666;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        
+        /* FOOTER */
+        .footer {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            text-align: center;
+            margin-top: 30px;
+            border-radius: 12px;
+            border-top: 3px solid #d4af37;
+        }
+        
+        .footer p {
+            color: #666;
+            font-size: 13px;
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .logo-img {
+                height: 45px;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .btn-primary, .btn-secondary {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-content">
+            <div class="logo-section">
+            <img src="images/xiball-logo.png" alt="XI Ball Logo" class="logo-img">
+            <div class="logo-text">
+                <div class="logo-title">XI BALL</div>
+                <div class="logo-subtitle">EARN WHILE YOU SUPPORT</div>
+            </div>
+        </div>
+            
+            <nav class="nav-menu">
+            <a href="index-with-api.html" class="nav-link">Home</a>
+            <a href="matches.html" class="nav-link">Matches</a>
+            <a href="standings.html" class="nav-link">Standings</a>
+            <a href="news.html" class="nav-link">News</a>
+            </nav>
+            
+            <button class="connect-btn" onclick="connectWallet()">
+    <span id="walletText">Connect Wallet</span>
+</button>
+        </div>
+    </div>
+    
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <!-- HERO SECTION -->
+        <div class="hero">
+            <h1>Welcome to XI Ball</h1>
+            <p>The Ultimate Football News Platform Powered by Blockchain Technology<br>
+            <strong>Earn While You Support</strong></p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="connectWallet()">
+                    🚀 Get Started
+                </button>
+                <button class="btn-secondary" onclick="alert('Learn more about XI Ball!')">
+                    📖 Learn More
+                </button>
+            </div>
+        </div>
+        
+        <!-- STATS SECTION -->
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number">10K+</div>
+                <div class="stat-label">Active Users</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Daily Articles</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Leagues Covered</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">1M+</div>
+                <div class="stat-label">Tokens Rewarded</div>
+            </div>
+        </div>
+        
+        <!-- FEATURES SECTION -->
+        <h2 class="section-title">✨ Platform Features</h2>
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">📰</div>
+                <h3>Latest News</h3>
+                <p>Real-time football news from Premier League, La Liga, Serie A, and more</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Earn Tokens</h3>
+                <p>Read articles, share content, and earn XI Ball tokens as rewards</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>Fan Tokens</h3>
+                <p>Support your favorite clubs with exclusive fan tokens and benefits</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🔐</div>
+                <h3>Crypto Payments</h3>
+                <p>Subscribe to premium content using cryptocurrency on BSC network</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Live Scores</h3>
+                <p>Get real-time match scores, stats, and updates from all major leagues</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">👥</div>
+                <h3>Community</h3>
+                <p>Join discussions, predictions, and connect with football fans worldwide</p>
+            </div>
+        </div>
+        
+        <!-- FOOTER -->
+        <div class="footer">
+            <p>© 2026 XI Ball - Where Football Meets Blockchain | Built on Binance Smart Chain</p>
+        </div>
+    </div>
+    
+    <script>
+        function connectWallet() {
+            alert('🚀 Wallet connection coming soon!\n\nYou will be able to connect your MetaMask wallet to:\n• Earn tokens\n• Subscribe to premium\n• Access exclusive content');
+        }
+        
+        console.log('⚽ XI Ball Platform Loaded!');
+        console.log('🔗 Blockchain: Binance Smart Chain');
+        console.log('🏆 Earn While You Support!');
+    </script>
+    <!-- Load JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>
+</body>
+</html>

@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Standings - XI Ball</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        /* HEADER */
+        .header {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 12px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+        }
+        
+        .logo-img {
+            height: 70px;
+            width: auto;
+            transition: all 0.3s;
+            filter: drop-shadow(0 2px 8px rgba(212, 175, 55, 0.4));
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo-title {
+            font-size: 26px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0f2027 0%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+        }
+        
+        .logo-subtitle {
+            font-size: 9px;
+            color: #666;
+            font-weight: 600;
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+        
+        .nav-link {
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: #d4af37;
+        }
+        
+        .nav-link.active {
+            color: #d4af37;
+            border-bottom: 2px solid #d4af37;
+        }
+        
+        /* CONTAINER */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        
+        /* PAGE HEADER */
+        .page-header {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 36px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0f2027 0%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .page-header p {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        /* TABS */
+        .league-tabs {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .tab {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+            border: 2px solid transparent;
+        }
+        
+        .tab:hover {
+            background: #f5f5f5;
+        }
+        
+        .tab.active {
+            background: linear-gradient(135deg, #0f2027 0%, #2c5364 100%);
+            color: white;
+            border-color: #d4af37;
+        }
+        
+        .tab-logo {
+            width: 30px;
+            height: 30px;
+            object-fit: contain;
+        }
+        
+        .tab-name {
+            font-size: 14px;
+            font-weight: 700;
+        }
+        
+        /* TABLE CONTAINER */
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+        
+        .league-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #d4af37;
+        }
+        
+        .league-logo-large {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+        }
+        
+        .league-info h2 {
+            font-size: 24px;
+            font-weight: 800;
+            color: #0f2027;
+        }
+        
+        .league-info p {
+            font-size: 13px;
+            color: #666;
+            margin-top: 3px;
+        }
+        
+        /* STANDINGS TABLE */
+        .standings-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .standings-table thead th {
+            background: #f9f9f9;
+            padding: 12px 8px;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 800;
+            color: #666;
+            text-transform: uppercase;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .standings-table thead th:first-child {
+            text-align: center;
+            width: 40px;
+        }
+        
+        .standings-table tbody tr {
+            transition: background 0.3s;
+        }
+        
+        .standings-table tbody tr:hover {
+            background: #f9f9f9;
+        }
+        
+        .standings-table tbody td {
+            padding: 15px 8px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 13px;
+        }
+        
+        /* Position */
+        .pos {
+            text-align: center;
+            font-weight: 800;
+            font-size: 14px;
+            width: 40px;
+        }
+        
+        /* Champions League */
+        .standings-table tbody tr:nth-child(-n+4) .pos {
+            color: #10b981;
+        }
+        
+        .standings-table tbody tr:nth-child(-n+4) {
+            border-left: 4px solid #10b981;
+        }
+        
+        /* Europa League */
+        .standings-table tbody tr:nth-child(5) .pos,
+        .standings-table tbody tr:nth-child(6) .pos {
+            color: #f59e0b;
+        }
+        
+        .standings-table tbody tr:nth-child(5),
+        .standings-table tbody tr:nth-child(6) {
+            border-left: 4px solid #f59e0b;
+        }
+        
+        /* Relegation */
+        .standings-table tbody tr:nth-last-child(-n+3) .pos {
+            color: #ef4444;
+        }
+        
+        .standings-table tbody tr:nth-last-child(-n+3) {
+            border-left: 4px solid #ef4444;
+        }
+        
+        /* Team */
+        .team-cell {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .team-logo-small {
+            width: 25px;
+            height: 25px;
+            object-fit: contain;
+        }
+        
+        .team-name {
+            font-weight: 700;
+            color: #333;
+        }
+        
+        /* Stats */
+        .stat {
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .stat.points {
+            font-weight: 800;
+            font-size: 15px;
+            color: #d4af37;
+        }
+        
+        /* Form */
+        .form {
+            display: flex;
+            gap: 3px;
+            justify-content: center;
+        }
+        
+        .form-indicator {
+            width: 20px;
+            height: 20px;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 800;
+            color: white;
+        }
+        
+        .form-w {
+            background: #10b981;
+        }
+        
+        .form-d {
+            background: #94a3b8;
+        }
+        
+        .form-l {
+            background: #ef4444;
+        }
+        
+        /* Legend */
+        .legend {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            font-size: 12px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 4px;
+            border-radius: 2px;
+        }
+        
+        .legend-cl {
+            background: #10b981;
+        }
+        
+        .legend-el {
+            background: #f59e0b;
+        }
+        
+        .legend-rel {
+            background: #ef4444;
+        }
+        
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 60px 20px;
+            color: white;
+        }
+        
+        .loading-spinner {
+            border: 4px solid rgba(255,255,255,0.3);
+            border-top: 4px solid #d4af37;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .standings-table {
+                font-size: 11px;
+            }
+            
+            .team-name {
+                font-size: 12px;
+            }
+            
+            .league-tabs {
+                padding: 10px;
+            }
+            
+            .tab {
+                padding: 8px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-content">
+            <div class="logo-section" onclick="window.location.href='index-with-api.html'">
+                <img src="images/xiball-logo.png" alt="XI Ball Logo" class="logo-img">
+                <div class="logo-text">
+                    <div class="logo-title">XI BALL</div>
+                    <div class="logo-subtitle">EARN WHILE YOU SUPPORT</div>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="index-with-api.html" class="nav-link">Home</a>
+                <a href="matches.html" class="nav-link">Matches</a>
+                <a href="standings.html" class="nav-link active">Standings</a>
+                <a href="news.html" class="nav-link">News</a>
+            </nav>
+        </div>
+    </div>
+    
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <!-- PAGE HEADER -->
+        <div class="page-header">
+            <h1>🏆 League Standings</h1>
+            <p>Complete tables from Europe's top football leagues (2024/2025 Season)</p>
+        </div>
+        
+        <!-- LEAGUE TABS -->
+        <div class="league-tabs" id="leagueTabs"></div>
+        
+        <!-- TABLE CONTAINER -->
+        <div class="table-container" id="tableContainer">
+            <div class="loading">
+                <div class="loading-spinner"></div>
+                <p>Loading standings...</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // API CONFIG
+        const API_KEY = 'f78372fa5d5b6e0c976947fc11b58df1';
+        const API_URL = 'https://v3.football.api-sports.io';
+        
+        // Leagues configuration
+        const leagues = [
+            { id: 39, name: 'Premier League', logo: 'images/epl.png', country: 'England' },
+            { id: 140, name: 'La Liga', logo: 'images/laliga.png', country: 'Spain' },
+            { id: 135, name: 'Serie A', logo: 'images/Seria.png', country: 'Italy' },
+            { id: 78, name: 'Bundesliga', logo: 'images/bundesliga.png', country: 'Germany' },
+            { id: 61, name: 'Ligue 1', logo: 'images/ligue1.png', country: 'France' },
+            { id: 88, name: 'Eredivisie', logo: 'images/eredivisie.png', country: 'Netherlands' },
+            { id: 94, name: 'Primeira Liga', logo: 'images/ligaportugal.png', country: 'Portugal' },
+            { id: 144, name: 'Jupiler Pro League', logo: 'images/jupilarproleague.png', country: 'Belgium' }
+        ];
+        
+        let currentLeagueId = 39; // Default: Premier League
+        let standingsCache = {}; // Cache to avoid repeated API calls
+        
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            console.log('🏆 Standings Page Loading...');
+            renderTabs();
+            loadStandings(currentLeagueId);
+        });
+        
+        // Function: Render League Tabs
+        function renderTabs() {
+            const tabsContainer = document.getElementById('leagueTabs');
+            let html = '';
+            
+            leagues.forEach(league => {
+                const activeClass = league.id === currentLeagueId ? 'active' : '';
+                html += `
+                    <div class="tab ${activeClass}" onclick="switchLeague(${league.id})">
+                        <img src="${league.logo}" class="tab-logo" onerror="this.style.display='none'">
+                        <span class="tab-name">${league.name}</span>
+                    </div>
+                `;
+            });
+            
+            tabsContainer.innerHTML = html;
+        }
+        
+        // Function: Switch League
+        function switchLeague(leagueId) {
+            currentLeagueId = leagueId;
+            renderTabs();
+            loadStandings(leagueId);
+        }
+        
+        // Function: Load Standings
+        async function loadStandings(leagueId) {
+            const container = document.getElementById('tableContainer');
+            
+            // Show loading
+            container.innerHTML = `
+                <div class="loading">
+                    <div class="loading-spinner"></div>
+                    <p>Loading standings...</p>
+                </div>
+            `;
+            
+            // Check cache first
+            if (standingsCache[leagueId]) {
+                console.log(`✅ Using cached data for league ${leagueId}`);
+                displayStandings(standingsCache[leagueId], leagueId);
+                return;
+            }
+            
+            try {
+                console.log(`📡 Fetching standings for league ${leagueId}...`);
+                
+                const response = await fetch(`${API_URL}/standings?league=${leagueId}&season=2024`, {
+                    method: 'GET',
+                    headers: {
+                        'x-rapidapi-key': API_KEY,
+                        'x-rapidapi-host': 'v3.football.api-sports.io'
+                    }
+                });
+                
+                const data = await response.json();
+                console.log(`📊 Standings data for league ${leagueId}:`, data);
+                
+                if (data.results === 0 || !data.response || !data.response[0]) {
+                    showError('No standings data available');
+                    return;
+                }
+                
+                const standings = data.response[0].league.standings[0];
+                
+                // Cache the data
+                standingsCache[leagueId] = standings;
+                
+                // Display
+                displayStandings(standings, leagueId);
+                
+            } catch (error) {
+                console.error('Error loading standings:', error);
+                showError(error.message);
+            }
+        }
+        
+        // Function: Display Standings
+        function displayStandings(standings, leagueId) {
+            const container = document.getElementById('tableContainer');
+            const league = leagues.find(l => l.id === leagueId);
+            
+            let html = `
+                <div class="league-header">
+                    <img src="${league.logo}" class="league-logo-large" onerror="this.style.display='none'">
+                    <div class="league-info">
+                        <h2>${league.name}</h2>
+                        <p>${league.country} • 2024/2025 Season</p>
+                    </div>
+                </div>
+                
+                <table class="standings-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Team</th>
+                            <th>P</th>
+                            <th>W</th>
+                            <th>D</th>
+                            <th>L</th>
+                            <th>GF</th>
+                            <th>GA</th>
+                            <th>GD</th>
+                            <th>Pts</th>
+                            <th>Form</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            standings.forEach(team => {
+                const gd = team.goalsDiff;
+                const gdDisplay = gd > 0 ? `+${gd}` : gd;
+                
+                html += `
+                    <tr>
+                        <td class="pos">${team.rank}</td>
+                        <td>
+                            <div class="team-cell">
+                                <img src="${team.team.logo}" class="team-logo-small" onerror="this.style.display='none'">
+                                <span class="team-name">${team.team.name}</span>
+                            </div>
+                        </td>
+                        <td class="stat">${team.all.played}</td>
+                        <td class="stat">${team.all.win}</td>
+                        <td class="stat">${team.all.draw}</td>
+                        <td class="stat">${team.all.lose}</td>
+                        <td class="stat">${team.all.goals.for}</td>
+                        <td class="stat">${team.all.goals.against}</td>
+                        <td class="stat">${gdDisplay}</td>
+                        <td class="stat points">${team.points}</td>
+                        <td class="stat">
+                            <div class="form">
+                                ${renderForm(team.form)}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            html += `
+                    </tbody>
+                </table>
+                
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color legend-cl"></div>
+                        <span>Champions League</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color legend-el"></div>
+                        <span>Europa League</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color legend-rel"></div>
+                        <span>Relegation</span>
+                    </div>
+                </div>
+            `;
+            
+            container.innerHTML = html;
+        }
+        
+        // Function: Render Form
+        function renderForm(form) {
+            if (!form) return '';
+            
+            const formArray = form.split('').slice(-5); // Last 5 matches
+            let html = '';
+            
+            formArray.forEach(result => {
+                const className = result === 'W' ? 'form-w' : result === 'D' ? 'form-d' : 'form-l';
+                html += `<div class="form-indicator ${className}">${result}</div>`;
+            });
+            
+            return html;
+        }
+        
+        // Function: Show Error
+        function showError(message) {
+            const container = document.getElementById('tableContainer');
+            container.innerHTML = `
+                <div style="text-align: center; padding: 60px 20px;">
+                    <p style="font-size: 48px; margin-bottom: 15px;">❌</p>
+                    <p style="font-size: 18px; font-weight: 700; margin-bottom: 10px;">Error loading standings</p>
+                    <p style="color: #666;">${message}</p>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

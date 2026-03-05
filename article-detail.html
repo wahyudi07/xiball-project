@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article - XI Ball</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        /* HEADER */
+        .header {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 12px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+        }
+        
+        .logo-img {
+            height: 70px;
+            width: auto;
+            transition: all 0.3s;
+            filter: drop-shadow(0 2px 8px rgba(212, 175, 55, 0.4));
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo-title {
+            font-size: 26px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0f2027 0%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+        }
+        
+        .logo-subtitle {
+            font-size: 9px;
+            color: #666;
+            font-weight: 600;
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+        
+        .nav-link {
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: #d4af37;
+        }
+        
+        .nav-link.active {
+            color: #d4af37;
+            border-bottom: 2px solid #d4af37;
+        }
+        
+        /* CONTAINER */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        
+        /* BACK LINK */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding: 10px 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .back-link:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        /* ARTICLE */
+        .article {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .article-header {
+            position: relative;
+        }
+        
+        .article-image-large {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+        
+        .article-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 40px;
+        }
+        
+        .article-category-large {
+            display: inline-block;
+            background: #d4af37;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+        
+        .article-title-large {
+            font-size: 36px;
+            font-weight: 800;
+            color: white;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+        
+        .article-meta-large {
+            display: flex;
+            gap: 20px;
+            color: rgba(255,255,255,0.9);
+            font-size: 14px;
+        }
+        
+        .article-body {
+            padding: 40px;
+        }
+        
+        .article-excerpt-large {
+            font-size: 20px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            font-weight: 500;
+            padding: 20px;
+            background: #f9f9f9;
+            border-left: 4px solid #d4af37;
+            border-radius: 8px;
+        }
+        
+        .article-content-full {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #333;
+        }
+        
+        .article-content-full p {
+            margin-bottom: 20px;
+        }
+        
+        .author-info {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #d4af37, #f0c14b);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 800;
+            color: white;
+        }
+        
+        .author-details h4 {
+            font-size: 16px;
+            font-weight: 800;
+            color: #0f2027;
+            margin-bottom: 3px;
+        }
+        
+        .author-details p {
+            font-size: 13px;
+            color: #666;
+        }
+        
+        /* RELATED ARTICLES */
+        .related-section {
+            margin-top: 30px;
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .related-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #0f2027;
+            margin-bottom: 20px;
+        }
+        
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .related-card {
+            border: 2px solid #f0f0f0;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .related-card:hover {
+            border-color: #d4af37;
+            transform: translateY(-5px);
+        }
+        
+        .related-image {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+        
+        .related-content {
+            padding: 15px;
+        }
+        
+        .related-card-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #0f2027;
+            line-height: 1.3;
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .article-title-large {
+                font-size: 28px;
+            }
+            
+            .article-image-large {
+                height: 250px;
+            }
+            
+            .article-body {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-content">
+            <div class="logo-section" onclick="window.location.href='index-with-api.html'">
+                <img src="images/xiball-logo.png" alt="XI Ball Logo" class="logo-img">
+                <div class="logo-text">
+                    <div class="logo-title">XI BALL</div>
+                    <div class="logo-subtitle">EARN WHILE YOU SUPPORT</div>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="index-with-api.html" class="nav-link">Home</a>
+                <a href="matches.html" class="nav-link">Matches</a>
+                <a href="standings.html" class="nav-link">Standings</a>
+                <a href="news.html" class="nav-link active">News</a>
+            </nav>
+        </div>
+    </div>
+    
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <a href="news.html" class="back-link">← Back to News</a>
+        
+        <!-- ARTICLE -->
+        <div class="article" id="articleContainer">
+            <!-- Dynamic content loaded here -->
+        </div>
+        
+        <!-- RELATED ARTICLES -->
+        <div class="related-section">
+            <h2 class="related-title">📰 Related Articles</h2>
+            <div class="related-grid" id="relatedArticles">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Load article from localStorage
+        const articleId = parseInt(localStorage.getItem('viewArticleId'));
+        let articles = JSON.parse(localStorage.getItem('xiball_articles')) || [];
+        
+        // If no articles, use demo data
+        if (articles.length === 0) {
+            articles = getDemoArticles();
+        }
+        
+        window.addEventListener('DOMContentLoaded', () => {
+            loadArticle();
+            loadRelatedArticles();
+        });
+        
+        function loadArticle() {
+            const article = articles.find(a => a.id === articleId);
+            
+            if (!article) {
+                window.location.href = 'news.html';
+                return;
+            }
+            
+            const container = document.getElementById('articleContainer');
+            
+            container.innerHTML = `
+                <div class="article-header">
+                    <img src="${article.image}" alt="${article.title}" class="article-image-large" onerror="this.src='https://images.unsplash.com/photo-1504450874802-0ba2bcd9b5ae?w=800&h=600&fit=crop'">
+                    <div class="article-overlay">
+                        <span class="article-category-large">${getCategoryLabel(article.category)}</span>
+                        <h1 class="article-title-large">${article.title}</h1>
+                        <div class="article-meta-large">
+                            <span>📅 ${article.date}</span>
+                            <span>⏱️ ${article.readTime}</span>
+                            <span>✍️ ${article.author}</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="article-body">
+                    <div class="article-excerpt-large">${article.excerpt}</div>
+                    
+                    <div class="article-content-full">
+                        ${formatContent(article.content || article.excerpt)}
+                    </div>
+                    
+                    <div class="author-info">
+                        <div class="author-avatar">${article.author.charAt(0)}</div>
+                        <div class="author-details">
+                            <h4>${article.author}</h4>
+                            <p>Sports Journalist • XI Ball</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function loadRelatedArticles() {
+            const article = articles.find(a => a.id === articleId);
+            if (!article) return;
+            
+            const related = articles
+                .filter(a => a.id !== articleId && a.category === article.category)
+                .slice(0, 3);
+            
+            const container = document.getElementById('relatedArticles');
+            
+            if (related.length === 0) {
+                container.innerHTML = '<p style="color: #999;">No related articles found</p>';
+                return;
+            }
+            
+            let html = '';
+            related.forEach(rel => {
+                html += `
+                    <div class="related-card" onclick="viewArticle(${rel.id})">
+                        <img src="${rel.image}" alt="${rel.title}" class="related-image" onerror="this.src='https://images.unsplash.com/photo-1504450874802-0ba2bcd9b5ae?w=300&h=200&fit=crop'">
+                        <div class="related-content">
+                            <h3 class="related-card-title">${rel.title}</h3>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        function viewArticle(id) {
+            localStorage.setItem('viewArticleId', id);
+            window.location.reload();
+        }
+        
+        function formatContent(content) {
+            // Split by newlines and wrap in paragraphs
+            const paragraphs = content.split('\n').filter(p => p.trim());
+            return paragraphs.map(p => `<p>${p}</p>`).join('');
+        }
+        
+        function getCategoryLabel(category) {
+            const labels = {
+                'transfers': 'Transfers',
+                'match-reports': 'Match Report',
+                'interviews': 'Interview',
+                'analysis': 'Analysis'
+            };
+            return labels[category] || category;
+        }
+        
+        function getDemoArticles() {
+            return [
+                {
+                    id: 1,
+                    title: "Massive Transfer: Star Striker Joins Barcelona",
+                    excerpt: "Barcelona complete the signing of one of Europe's most prolific strikers in a record-breaking €120M deal.",
+                    category: "transfers",
+                    image: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=800&h=600&fit=crop",
+                    date: "Feb 23, 2026",
+                    readTime: "4 min read",
+                    author: "Maria Garcia",
+                    content: "Barcelona have completed the signing of one of Europe's most prolific strikers in a record-breaking €120 million deal. The 25-year-old forward has agreed a five-year contract with the Catalan giants and will wear the number 9 shirt.\n\nThe transfer represents a major statement of intent from Barcelona as they look to reclaim their position at the summit of European football. The striker scored 38 goals in all competitions last season and has been one of the most sought-after players in world football.\n\nBarcelona president Joan Laporta described the signing as 'historic' and believes the player will help the club compete for major honors both domestically and in Europe."
+                },
+                {
+                    id: 2,
+                    title: "Champions League Quarter-Finals Draw Revealed",
+                    excerpt: "The draw for the Champions League quarter-finals has thrown up some mouth-watering ties.",
+                    category: "match-reports",
+                    image: "https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=800&h=600&fit=crop",
+                    date: "Feb 22, 2026",
+                    readTime: "3 min read",
+                    author: "David Chen",
+                    content: "The Champions League quarter-final draw has produced some exciting matchups. Real Madrid will face Manchester City in a repeat of last season's semi-final, while Barcelona take on Bayern Munich.\n\nIn other ties, Liverpool were drawn against PSG, and Inter Milan will face Atletico Madrid. The ties promise to deliver high-quality football as Europe's elite clubs battle for a place in the semi-finals.\n\nAll first legs will be played on April 8-9, with the return fixtures scheduled for April 15-16."
+                }
+            ];
+        }
+    </script>
+</body>
+</html>

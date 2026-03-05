@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News - XI Ball</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        /* HEADER */
+        .header {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 12px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+        }
+        
+        .logo-img {
+            height: 70px;
+            width: auto;
+            transition: all 0.3s;
+            filter: drop-shadow(0 2px 8px rgba(212, 175, 55, 0.4));
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo-title {
+            font-size: 26px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0f2027 0%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+        }
+        
+        .logo-subtitle {
+            font-size: 9px;
+            color: #666;
+            font-weight: 600;
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+        
+        .nav-link {
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: #d4af37;
+        }
+        
+        .nav-link.active {
+            color: #d4af37;
+            border-bottom: 2px solid #d4af37;
+        }
+        
+        /* CONTAINER */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        
+        /* PAGE HEADER */
+        .page-header {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 36px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0f2027 0%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .page-header p {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        /* CATEGORIES */
+        .categories {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .category-btn {
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 700;
+            transition: all 0.3s;
+            color: #666;
+        }
+        
+        .category-btn:hover {
+            border-color: #d4af37;
+            color: #d4af37;
+        }
+        
+        .category-btn.active {
+            background: linear-gradient(135deg, #0f2027 0%, #2c5364 100%);
+            color: white;
+            border-color: #d4af37;
+        }
+        
+        /* FEATURED ARTICLE */
+        .featured {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 0;
+        }
+        
+        .featured-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            min-height: 350px;
+        }
+        
+        .featured-content {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .featured-badge {
+            display: inline-block;
+            background: #ef4444;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            width: fit-content;
+            text-transform: uppercase;
+        }
+        
+        .featured-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: #0f2027;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+        
+        .featured-excerpt {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .featured-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 20px;
+        }
+        
+        .read-more {
+            background: linear-gradient(135deg, #0f2027 0%, #2c5364 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 700;
+            width: fit-content;
+            transition: all 0.3s;
+        }
+        
+        .read-more:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+        }
+        
+        /* ARTICLES GRID */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        
+        .article-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .article-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .article-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .article-content {
+            padding: 20px;
+        }
+        
+        .article-category {
+            display: inline-block;
+            background: #d4af37;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 10px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        
+        .article-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #0f2027;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        
+        .article-excerpt {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+        
+        .article-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: #999;
+            padding-top: 15px;
+            border-top: 1px solid #f0f0f0;
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .featured {
+                grid-template-columns: 1fr;
+            }
+            
+            .featured-content {
+                padding: 25px;
+            }
+            
+            .featured-title {
+                font-size: 24px;
+            }
+            
+            .articles-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-content">
+            <div class="logo-section" onclick="window.location.href='index-with-api.html'">
+                <img src="images/xiball-logo.png" alt="XI Ball Logo" class="logo-img">
+                <div class="logo-text">
+                    <div class="logo-title">XI BALL</div>
+                    <div class="logo-subtitle">EARN WHILE YOU SUPPORT</div>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="index-with-api.html" class="nav-link">Home</a>
+                <a href="matches.html" class="nav-link">Matches</a>
+                <a href="standings.html" class="nav-link">Standings</a>
+                <a href="news.html" class="nav-link active">News</a>
+            </nav>
+        </div>
+    </div>
+    
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <!-- PAGE HEADER -->
+        <div class="page-header">
+            <h1>📰 Football News</h1>
+            <p>Latest stories, transfers, and match reports from around the world</p>
+        </div>
+        
+        <!-- CATEGORIES -->
+        <div class="categories">
+            <button class="category-btn active" onclick="filterArticles('all')">All News</button>
+            <button class="category-btn" onclick="filterArticles('transfers')">Transfers</button>
+            <button class="category-btn" onclick="filterArticles('match-reports')">Match Reports</button>
+            <button class="category-btn" onclick="filterArticles('interviews')">Interviews</button>
+            <button class="category-btn" onclick="filterArticles('analysis')">Analysis</button>
+        </div>
+        
+        <!-- FEATURED ARTICLE -->
+        <div class="featured">
+            <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=800&h=600&fit=crop" 
+                 alt="Featured Article" class="featured-image">
+            <div class="featured-content">
+                <span class="featured-badge">🔥 Breaking News</span>
+                <h2 class="featured-title">Premier League Title Race Heats Up</h2>
+                <p class="featured-excerpt">
+                    Liverpool extend their lead at the top of the Premier League with a commanding 
+                    victory over their rivals, putting them 6 points clear with 12 games remaining.
+                </p>
+                <div class="featured-meta">
+                    <span>📅 February 24, 2026</span>
+                    <span>⏱️ 5 min read</span>
+                    <span>✍️ John Smith</span>
+                </div>
+                <a href="#" class="read-more">Read Full Story →</a>
+            </div>
+        </div>
+        
+        <!-- ARTICLES GRID -->
+        <div class="articles-grid" id="articlesGrid"></div>
+    </div>
+    
+    <script>
+        // Load articles from Admin Panel (localStorage)
+        let articles = JSON.parse(localStorage.getItem('xiball_articles')) || [];
+        
+        // If no articles in localStorage, use demo data
+        if (articles.length === 0) {
+            articles = [
+                {
+                    id: 1,
+                    title: "Massive Transfer: Star Striker Joins Barcelona",
+                    excerpt: "Barcelona complete the signing of one of Europe's most prolific strikers in a record-breaking €120M deal.",
+                    category: "transfers",
+                    image: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=400&h=300&fit=crop",
+                    date: "Feb 23, 2026",
+                    readTime: "4 min read",
+                    author: "Maria Garcia",
+                    content: "Barcelona have completed the signing of one of Europe's most prolific strikers in a record-breaking €120 million deal. The 25-year-old forward has agreed a five-year contract with the Catalan giants and will wear the number 9 shirt."
+                },
+                {
+                    id: 2,
+                    title: "Champions League Quarter-Finals Draw Revealed",
+                    excerpt: "The draw for the Champions League quarter-finals has thrown up some mouth-watering ties.",
+                    category: "match-reports",
+                    image: "https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=400&h=300&fit=crop",
+                    date: "Feb 22, 2026",
+                    readTime: "3 min read",
+                    author: "David Chen",
+                    content: "The Champions League quarter-final draw has produced some exciting matchups. Real Madrid will face Manchester City in a repeat of last season's semi-final, while Barcelona take on Bayern Munich."
+                },
+                {
+                    id: 3,
+                    title: "Exclusive: Manager Reveals Future Plans",
+                    excerpt: "In an exclusive interview, the championship-winning manager discusses his vision for next season.",
+                    category: "interviews",
+                    image: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=400&h=300&fit=crop",
+                    date: "Feb 21, 2026",
+                    readTime: "6 min read",
+                    author: "Sarah Johnson",
+                    content: "In an exclusive interview, Liverpool manager reveals his ambitious plans for strengthening the squad ahead of next season's Champions League campaign."
+                },
+                {
+                    id: 4,
+                    title: "Tactical Analysis: How Liverpool Dominate Midfield",
+                    excerpt: "A deep dive into Liverpool's tactical setup and why they're so effective in controlling games.",
+                    category: "analysis",
+                    image: "https://images.unsplash.com/photo-1486286701208-1d58e9338013?w=400&h=300&fit=crop",
+                    date: "Feb 20, 2026",
+                    readTime: "8 min read",
+                    author: "Michael Brown",
+                    content: "Liverpool's midfield dominance this season has been key to their success. We analyze the tactical patterns and player movements that make them so effective."
+                },
+                {
+                    id: 5,
+                    title: "Young Star Breaks Record in Stunning Performance",
+                    excerpt: "18-year-old sensation becomes youngest player to score hat-trick in club's history.",
+                    category: "match-reports",
+                    image: "https://images.unsplash.com/photo-1551958219-acbc608c6377?w=400&h=300&fit=crop",
+                    date: "Feb 19, 2026",
+                    readTime: "5 min read",
+                    author: "Emma Wilson",
+                    content: "An 18-year-old sensation became the youngest player in the club's history to score a hat-trick, leading his team to a stunning 5-2 victory."
+                },
+                {
+                    id: 6,
+                    title: "Transfer Window: Top 10 Deals So Far",
+                    excerpt: "We rank the biggest and most significant transfers of the winter transfer window.",
+                    category: "transfers",
+                    image: "https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?w=400&h=300&fit=crop",
+                    date: "Feb 18, 2026",
+                    readTime: "7 min read",
+                    author: "James Taylor",
+                    content: "The winter transfer window has seen some blockbuster moves. We rank the top 10 deals and analyze their potential impact on the remainder of the season."
+                },
+                {
+                    id: 7,
+                    title: "Derby Day Drama: Five-Goal Thriller",
+                    excerpt: "Local rivals produce an instant classic with five goals in a pulsating encounter.",
+                    category: "match-reports",
+                    image: "https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=400&h=300&fit=crop",
+                    date: "Feb 17, 2026",
+                    readTime: "4 min read",
+                    author: "Robert Lee",
+                    content: "The local derby lived up to its billing as both teams produced an entertaining five-goal thriller that had fans on the edge of their seats."
+                },
+                {
+                    id: 8,
+                    title: "Legend Announces Retirement After 20-Year Career",
+                    excerpt: "Club icon confirms he will hang up his boots at the end of the season after glittering career.",
+                    category: "interviews",
+                    image: "https://images.unsplash.com/photo-1560272564-c83b66b1ad12?w=400&h=300&fit=crop",
+                    date: "Feb 16, 2026",
+                    readTime: "6 min read",
+                    author: "Lisa Anderson",
+                    content: "A club legend has announced his retirement at the end of the season, bringing an end to a glittering 20-year career that saw him win every major trophy."
+                },
+                {
+                    id: 9,
+                    title: "Data Analysis: Top Performers This Season",
+                    excerpt: "Statistical breakdown of the league's best players across all key metrics.",
+                    category: "analysis",
+                    image: "https://images.unsplash.com/photo-1504450874802-0ba2bcd9b5ae?w=400&h=300&fit=crop",
+                    date: "Feb 15, 2026",
+                    readTime: "9 min read",
+                    author: "Tom Harris",
+                    content: "Using advanced statistics and data analysis, we identify the league's top performers across key metrics including goals, assists, tackles, and more."
+                }
+            ];
+        }
+        
+        let currentFilter = 'all';
+        
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderArticles();
+        });
+        
+        // Function: Render Articles
+        function renderArticles() {
+            const grid = document.getElementById('articlesGrid');
+            const filteredArticles = currentFilter === 'all' 
+                ? articles 
+                : articles.filter(a => a.category === currentFilter);
+            
+            let html = '';
+            
+            filteredArticles.forEach(article => {
+                html += `
+                    <div class="article-card" onclick="viewArticle(${article.id})">
+                        <img src="${article.image}" alt="${article.title}" class="article-image" onerror="this.src='https://images.unsplash.com/photo-1504450874802-0ba2bcd9b5ae?w=400&h=300&fit=crop'">
+                        <div class="article-content">
+                            <span class="article-category">${getCategoryLabel(article.category)}</span>
+                            <h3 class="article-title">${article.title}</h3>
+                            <p class="article-excerpt">${article.excerpt}</p>
+                            <div class="article-meta">
+                                <span>📅 ${article.date}</span>
+                                <span>⏱️ ${article.readTime}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            if (filteredArticles.length === 0) {
+                html = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px; background: white; border-radius: 12px;">
+                        <p style="font-size: 48px; margin-bottom: 15px;">📰</p>
+                        <p style="font-size: 18px; font-weight: 700; margin-bottom: 10px;">No articles found</p>
+                        <p style="color: #666;">Try selecting a different category</p>
+                    </div>
+                `;
+            }
+            
+            grid.innerHTML = html;
+        }
+        
+        // Function: View Article Detail
+        function viewArticle(id) {
+            // Save article ID to view
+            localStorage.setItem('viewArticleId', id);
+            // Redirect to article detail page
+            window.location.href = 'article-detail.html';
+        }
+        
+        // Function: Filter Articles
+        function filterArticles(category) {
+            currentFilter = category;
+            
+            // Update active button
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Re-render
+            renderArticles();
+        }
+        
+        // Function: Get Category Label
+        function getCategoryLabel(category) {
+            const labels = {
+                'transfers': 'Transfers',
+                'match-reports': 'Match Report',
+                'interviews': 'Interview',
+                'analysis': 'Analysis'
+            };
+            return labels[category] || category;
+        }
+    </script>
+</body>
+</html>
